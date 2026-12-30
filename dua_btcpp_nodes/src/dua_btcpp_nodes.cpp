@@ -66,6 +66,9 @@ void DUARegister::register_nodes(
   factory.registerNodeType<CheckPositionBound>("CheckPositionBound", node);
   factory.registerNodeType<CheckTimeFrame>("CheckTimeFrame", node);
 
+  // Decorators
+  factory.registerNodeType<BT::LoopNode<dua_btcpp_types::Point3D>>("LoopPoint3D");
+
   // Scripting enum types
   factory.registerScriptingEnums<dua_btcpp_nodes::ParamType>();
   factory.registerScriptingEnums<dua_btcpp_nodes::ArrayParamType>();

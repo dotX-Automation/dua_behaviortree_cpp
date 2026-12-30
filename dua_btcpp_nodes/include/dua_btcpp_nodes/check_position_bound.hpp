@@ -29,8 +29,6 @@
 #include <stdexcept>
 #include <string>
 
-#include <Eigen/Core>
-
 #include <dua_node_cpp/dua_node.hpp>
 
 #include <rclcpp/rclcpp.hpp>

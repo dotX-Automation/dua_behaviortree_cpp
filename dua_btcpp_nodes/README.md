@@ -24,6 +24,10 @@ The tree nodes provided in this package allow the tree to interact with various 
 
 - [x] **`PublishString`**: Publishes a string message to a ROS 2 topic.
 
+### Decorators
+
+- [x] **`LoopPoint3D`**: `LoopNode` of `BT.CPP` for a queue of `dua_btcpp_types::Point3D`, *e.g.*, waypoints.
+
 ## Usage
 
 This library can be included in a project and linked against.

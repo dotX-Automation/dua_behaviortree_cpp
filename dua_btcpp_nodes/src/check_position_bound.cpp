@@ -67,18 +67,17 @@ BT::NodeStatus CheckPositionBound::tick()
   }
 
   // Check if the point is inside the zone using ray casting
-  const size_t zone_size = zone.polygon.points.size();
+  const auto & points = zone.polygon.points;
+  const double p_x = point.point.x;
+  const double p_y = point.point.y;
   bool inside = false;
-  const Eigen::Vector2d p(point.point.x, point.point.y);
-  for (size_t i = 0, j = zone_size - 1; i < zone_size; j = i++) {
-    const Eigen::Vector2d a(
-      static_cast<double>(zone.polygon.points[i].x),
-      static_cast<double>(zone.polygon.points[i].y));
-    const Eigen::Vector2d b(
-      static_cast<double>(zone.polygon.points[j].x),
-      static_cast<double>(zone.polygon.points[j].y));
-    bool crosses = ((a.y() > p.y()) != (b.y() > p.y())) &&
-      (p.x() < (b.x() - a.x()) * (p.y() - a.y()) / (b.y() - a.y()) + a.x());
+  for (size_t i = 0, j = points.size() - 1; i < points.size(); j = i++) {
+    const double a_x = points[i].x;
+    const double a_y = points[i].y;
+    const double b_x = points[j].x;
+    const double b_y = points[j].y;
+    const bool crosses = ((a_y > p_y) != (b_y > p_y)) &&
+      (p_x < (b_x - a_x) * (p_y - a_y) / (b_y - a_y) + a_x);
     if (crosses) {inside = !inside;}
   }
 
